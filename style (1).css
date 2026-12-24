@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #d8d0c5;
+}
+
+#control-panel {
+  position: fixed;
+  z-index: 30;
+  top: 12px;
+  left: 12px;
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 12px;
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(38, 34, 29, .94);
+  box-shadow: 0 4px 18px #0004;
+}
+
+#control-panel h3 {
+  margin: 0 0 9px;
+  font-size: 15px;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 7px 0;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 11px;
+  background: #e8ddcf;
+  color: #29231d;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button:hover {
+  background: #fff;
+}
+
+button.primary {
+  background: #a7835d;
+  color: white;
+}
+
+#status {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+a-scene {
+  display: block;
+}
+
+#vr-lens-mask {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+body.stereo-mode {
+  background: #000;
+  overflow: hidden;
+}
+
+body.stereo-mode #control-panel {
+  display: block;
+  top: auto;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 95vw;
+  padding: 8px;
+}
+
+body.stereo-mode #control-panel h3,
+body.stereo-mode #control-panel .control-row:not(:last-of-type),
+body.stereo-mode #status {
+  display: none;
+}
+
+body.stereo-mode #control-panel .control-row:last-of-type {
+  display: flex;
+  justify-content: center;
+}
+
+body.stereo-mode a-scene,
+body.stereo-mode canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+body.stereo-mode #vr-lens-mask {
+  display: block;
+}
+
+#vr-movement {
+  display: none;
+  position: fixed;
+  z-index: 50;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+#vr-movement div {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
